@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">MJ TYPING</string>
+    <string name="no_internet_title">No Internet Connection</string>
+    <string name="no_internet_msg">Please check your network connection and tap Retry.</string>
+    <string name="btn_retry">Retry</string>
+    <string name="exit_prompt">Press back again to exit</string>
+</resources>
