@@ -36,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
     
     private WebView webView;
     private ProgressBar progressBar;
+    private ProgressBar loadingSpinner;
     private LinearLayout layoutError;
     private Button btnRetry;
 
@@ -56,6 +57,7 @@ public class MainActivity extends AppCompatActivity {
 
         webView = findViewById(R.id.webView);
         progressBar = findViewById(R.id.progressBar);
+        loadingSpinner = findViewById(R.id.loadingSpinner);
         layoutError = findViewById(R.id.layoutError);
         btnRetry = findViewById(R.id.btnRetry);
 
@@ -124,6 +126,9 @@ public class MainActivity extends AppCompatActivity {
             public void onPageStarted(WebView view, String url, Bitmap favicon) {
                 super.onPageStarted(view, url, favicon);
                 progressBar.setVisibility(View.VISIBLE);
+                if (loadingSpinner != null) {
+                    loadingSpinner.setVisibility(View.VISIBLE);
+                }
                 layoutError.setVisibility(View.GONE);
             }
 
@@ -131,6 +136,9 @@ public class MainActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
                 progressBar.setVisibility(View.GONE);
+                if (loadingSpinner != null) {
+                    loadingSpinner.setVisibility(View.GONE);
+                }
             }
 
             @Override
@@ -138,6 +146,9 @@ public class MainActivity extends AppCompatActivity {
                 super.onReceivedError(view, request, error);
                 if (request.isForMainFrame()) {
                     progressBar.setVisibility(View.GONE);
+                    if (loadingSpinner != null) {
+                        loadingSpinner.setVisibility(View.GONE);
+                    }
                     if (!isNetworkAvailable()) {
                         layoutError.setVisibility(View.VISIBLE);
                         webView.setVisibility(View.GONE);
@@ -162,8 +173,14 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onProgressChanged(WebView view, int newProgress) {
                 progressBar.setProgress(newProgress);
+                if (newProgress >= 80 && loadingSpinner != null) {
+                    loadingSpinner.setVisibility(View.GONE);
+                }
                 if (newProgress == 100) {
                     progressBar.setVisibility(View.GONE);
+                    if (loadingSpinner != null) {
+                        loadingSpinner.setVisibility(View.GONE);
+                    }
                 } else {
                     progressBar.setVisibility(View.VISIBLE);
                 }
