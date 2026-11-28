@@ -22,6 +22,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.Toast;
@@ -66,11 +67,43 @@ public class MainActivity extends AppCompatActivity {
         initFileChooser();
         setupWebView();
         setupSwipeRefresh();
+        setupScrollControls();
         setupBackPress();
 
         btnRetry.setOnClickListener(v -> loadUrl(webView.getUrl() != null ? webView.getUrl() : HOME_URL));
 
         loadUrl(HOME_URL);
+    }
+
+    private void setupScrollControls() {
+        ImageButton btnScreenUp = findViewById(R.id.btnScreenUp);
+        ImageButton btnScreenDown = findViewById(R.id.btnScreenDown);
+
+        if (btnScreenUp != null) {
+            btnScreenUp.setOnClickListener(v -> {
+                webView.pageUp(false);
+                webView.evaluateJavascript("window.scrollBy({top: -300, behavior: 'smooth'});", null);
+            });
+            btnScreenUp.setOnLongClickListener(v -> {
+                webView.scrollTo(0, 0);
+                webView.evaluateJavascript("window.scrollTo({top: 0, behavior: 'smooth'});", null);
+                Toast.makeText(this, "Top of Screen", Toast.LENGTH_SHORT).show();
+                return true;
+            });
+        }
+
+        if (btnScreenDown != null) {
+            btnScreenDown.setOnClickListener(v -> {
+                webView.pageDown(false);
+                webView.evaluateJavascript("window.scrollBy({top: 300, behavior: 'smooth'});", null);
+            });
+            btnScreenDown.setOnLongClickListener(v -> {
+                webView.pageDown(true);
+                webView.evaluateJavascript("window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});", null);
+                Toast.makeText(this, "Bottom of Screen", Toast.LENGTH_SHORT).show();
+                return true;
+            });
+        }
     }
 
     private void initFileChooser() {
